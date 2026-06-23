@@ -17,7 +17,7 @@ import {
 import { Users, TrendingDown, ShieldCheck, AlertTriangle, DollarSign, ArrowUpRight } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, SectionTitle, StatCard } from "@/components/cg-ui";
-import { customers, metrics } from "@/lib/churn-data";
+import { customers, metrics, DATASET_NAME, DATASET_SIZE } from "@/lib/churn-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({

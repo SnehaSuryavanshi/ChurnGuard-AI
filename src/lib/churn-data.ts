@@ -35,9 +35,9 @@ export function riskLevel(p: number): { label: "Low" | "Medium" | "High"; tone: 
 
 export const metrics = (() => {
   const total = customers.length;
-  const churners = customers.filter((c) => c.churnProb > 0.5).length;
+  const actualChurners = customers.filter((c) => c.churned).length;
   const high = customers.filter((c) => c.churnProb > 0.7).length;
-  const churnRate = churners / total;
+  const churnRate = actualChurners / total;
   const revenueAtRisk = customers
     .filter((c) => c.churnProb > 0.7)
     .reduce((s, c) => s + c.monthlyCharges * 12, 0);
@@ -47,6 +47,7 @@ export const metrics = (() => {
     retentionRate: 1 - churnRate,
     high,
     revenueAtRisk,
+    actualChurners,
   };
 })();
 

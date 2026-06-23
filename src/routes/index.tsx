@@ -72,11 +72,11 @@ function DashboardPage() {
   return (
     <AppShell
       title="Dashboard"
-      subtitle="Real-time churn intelligence across your customer base"
+      subtitle={`${DATASET_NAME} · ${DATASET_SIZE.toLocaleString()} records loaded`}
       actions={
         <div className="hidden items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground sm:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-          Synced just now
+          Dataset attached
         </div>
       }
     >

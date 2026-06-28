@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AlertsBell } from "@/components/alerts-bell";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -70,6 +71,7 @@ export function AppShell({ children, title, subtitle, actions }: {
               )}
             </div>
             {actions && <div className="shrink-0">{actions}</div>}
+            <AlertsBell />
           </div>
         </header>
 

@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AlertsBell } from "@/components/alerts-bell";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },

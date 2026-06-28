@@ -71,6 +71,7 @@ export function AppShell({ children, title, subtitle, actions }: {
               )}
             </div>
             {actions && <div className="shrink-0">{actions}</div>}
+            <AlertsBell />
           </div>
         </header>
 

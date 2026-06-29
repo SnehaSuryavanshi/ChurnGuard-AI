@@ -16,7 +16,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { predictChurn, riskLevel, type Contract, type Internet, type Payment } from "@/lib/churn-data";
 
-export const Route = createFileRoute("/predict")({
+export const Route = createFileRoute("/_authenticated/predict")({
   head: () => ({
     meta: [
       { title: "Predict Churn — ChurnGuard AI" },

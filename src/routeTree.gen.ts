@@ -9,180 +9,182 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RecommendationsRouteImport } from './routes/recommendations'
-import { Route as PredictRouteImport } from './routes/predict'
-import { Route as InsightsRouteImport } from './routes/insights'
-import { Route as ExplainRouteImport } from './routes/explain'
-import { Route as CustomersRouteImport } from './routes/customers'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as CustomersIdRouteImport } from './routes/customers_.$id'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedRecommendationsRouteImport } from './routes/_authenticated/recommendations'
+import { Route as AuthenticatedPredictRouteImport } from './routes/_authenticated/predict'
+import { Route as AuthenticatedInsightsRouteImport } from './routes/_authenticated/insights'
+import { Route as AuthenticatedExplainRouteImport } from './routes/_authenticated/explain'
+import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
+import { Route as AuthenticatedCustomersIdRouteImport } from './routes/_authenticated/customers_.$id'
 
-const RecommendationsRoute = RecommendationsRouteImport.update({
-  id: '/recommendations',
-  path: '/recommendations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PredictRoute = PredictRouteImport.update({
-  id: '/predict',
-  path: '/predict',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InsightsRoute = InsightsRouteImport.update({
-  id: '/insights',
-  path: '/insights',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExplainRoute = ExplainRouteImport.update({
-  id: '/explain',
-  path: '/explain',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomersRoute = CustomersRouteImport.update({
-  id: '/customers',
-  path: '/customers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+  id: '/_authenticated/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CustomersIdRoute = CustomersIdRouteImport.update({
-  id: '/customers_/$id',
-  path: '/customers/$id',
+const AuthenticatedRecommendationsRoute =
+  AuthenticatedRecommendationsRouteImport.update({
+    id: '/_authenticated/recommendations',
+    path: '/recommendations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedPredictRoute = AuthenticatedPredictRouteImport.update({
+  id: '/_authenticated/predict',
+  path: '/predict',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedInsightsRoute = AuthenticatedInsightsRouteImport.update({
+  id: '/_authenticated/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedExplainRoute = AuthenticatedExplainRouteImport.update({
+  id: '/_authenticated/explain',
+  path: '/explain',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCustomersRoute = AuthenticatedCustomersRouteImport.update({
+  id: '/_authenticated/customers',
+  path: '/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCustomersIdRoute =
+  AuthenticatedCustomersIdRouteImport.update({
+    id: '/_authenticated/customers_/$id',
+    path: '/customers/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/customers': typeof CustomersRoute
-  '/explain': typeof ExplainRoute
-  '/insights': typeof InsightsRoute
-  '/predict': typeof PredictRoute
-  '/recommendations': typeof RecommendationsRoute
-  '/customers/$id': typeof CustomersIdRoute
+  '/customers': typeof AuthenticatedCustomersRoute
+  '/explain': typeof AuthenticatedExplainRoute
+  '/insights': typeof AuthenticatedInsightsRoute
+  '/predict': typeof AuthenticatedPredictRoute
+  '/recommendations': typeof AuthenticatedRecommendationsRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/customers/$id': typeof AuthenticatedCustomersIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/customers': typeof CustomersRoute
-  '/explain': typeof ExplainRoute
-  '/insights': typeof InsightsRoute
-  '/predict': typeof PredictRoute
-  '/recommendations': typeof RecommendationsRoute
-  '/customers/$id': typeof CustomersIdRoute
+  '/customers': typeof AuthenticatedCustomersRoute
+  '/explain': typeof AuthenticatedExplainRoute
+  '/insights': typeof AuthenticatedInsightsRoute
+  '/predict': typeof AuthenticatedPredictRoute
+  '/recommendations': typeof AuthenticatedRecommendationsRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/customers/$id': typeof AuthenticatedCustomersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/customers': typeof CustomersRoute
-  '/explain': typeof ExplainRoute
-  '/insights': typeof InsightsRoute
-  '/predict': typeof PredictRoute
-  '/recommendations': typeof RecommendationsRoute
-  '/customers_/$id': typeof CustomersIdRoute
+  '/_authenticated/customers': typeof AuthenticatedCustomersRoute
+  '/_authenticated/explain': typeof AuthenticatedExplainRoute
+  '/_authenticated/insights': typeof AuthenticatedInsightsRoute
+  '/_authenticated/predict': typeof AuthenticatedPredictRoute
+  '/_authenticated/recommendations': typeof AuthenticatedRecommendationsRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/customers_/$id': typeof AuthenticatedCustomersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/customers'
     | '/explain'
     | '/insights'
     | '/predict'
     | '/recommendations'
+    | '/'
     | '/customers/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/customers'
     | '/explain'
     | '/insights'
     | '/predict'
     | '/recommendations'
+    | '/'
     | '/customers/$id'
   id:
     | '__root__'
-    | '/'
-    | '/customers'
-    | '/explain'
-    | '/insights'
-    | '/predict'
-    | '/recommendations'
-    | '/customers_/$id'
+    | '/_authenticated/customers'
+    | '/_authenticated/explain'
+    | '/_authenticated/insights'
+    | '/_authenticated/predict'
+    | '/_authenticated/recommendations'
+    | '/_authenticated/'
+    | '/_authenticated/customers_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  CustomersRoute: typeof CustomersRoute
-  ExplainRoute: typeof ExplainRoute
-  InsightsRoute: typeof InsightsRoute
-  PredictRoute: typeof PredictRoute
-  RecommendationsRoute: typeof RecommendationsRoute
-  CustomersIdRoute: typeof CustomersIdRoute
+  AuthenticatedCustomersRoute: typeof AuthenticatedCustomersRoute
+  AuthenticatedExplainRoute: typeof AuthenticatedExplainRoute
+  AuthenticatedInsightsRoute: typeof AuthenticatedInsightsRoute
+  AuthenticatedPredictRoute: typeof AuthenticatedPredictRoute
+  AuthenticatedRecommendationsRoute: typeof AuthenticatedRecommendationsRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedCustomersIdRoute: typeof AuthenticatedCustomersIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/recommendations': {
-      id: '/recommendations'
-      path: '/recommendations'
-      fullPath: '/recommendations'
-      preLoaderRoute: typeof RecommendationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/predict': {
-      id: '/predict'
-      path: '/predict'
-      fullPath: '/predict'
-      preLoaderRoute: typeof PredictRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/insights': {
-      id: '/insights'
-      path: '/insights'
-      fullPath: '/insights'
-      preLoaderRoute: typeof InsightsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/explain': {
-      id: '/explain'
-      path: '/explain'
-      fullPath: '/explain'
-      preLoaderRoute: typeof ExplainRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customers': {
-      id: '/customers'
-      path: '/customers'
-      fullPath: '/customers'
-      preLoaderRoute: typeof CustomersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/customers_/$id': {
-      id: '/customers_/$id'
+    '/_authenticated/recommendations': {
+      id: '/_authenticated/recommendations'
+      path: '/recommendations'
+      fullPath: '/recommendations'
+      preLoaderRoute: typeof AuthenticatedRecommendationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/predict': {
+      id: '/_authenticated/predict'
+      path: '/predict'
+      fullPath: '/predict'
+      preLoaderRoute: typeof AuthenticatedPredictRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/insights': {
+      id: '/_authenticated/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof AuthenticatedInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/explain': {
+      id: '/_authenticated/explain'
+      path: '/explain'
+      fullPath: '/explain'
+      preLoaderRoute: typeof AuthenticatedExplainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/customers': {
+      id: '/_authenticated/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof AuthenticatedCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/customers_/$id': {
+      id: '/_authenticated/customers_/$id'
       path: '/customers/$id'
       fullPath: '/customers/$id'
-      preLoaderRoute: typeof CustomersIdRouteImport
+      preLoaderRoute: typeof AuthenticatedCustomersIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  CustomersRoute: CustomersRoute,
-  ExplainRoute: ExplainRoute,
-  InsightsRoute: InsightsRoute,
-  PredictRoute: PredictRoute,
-  RecommendationsRoute: RecommendationsRoute,
-  CustomersIdRoute: CustomersIdRoute,
+  AuthenticatedCustomersRoute: AuthenticatedCustomersRoute,
+  AuthenticatedExplainRoute: AuthenticatedExplainRoute,
+  AuthenticatedInsightsRoute: AuthenticatedInsightsRoute,
+  AuthenticatedPredictRoute: AuthenticatedPredictRoute,
+  AuthenticatedRecommendationsRoute: AuthenticatedRecommendationsRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedCustomersIdRoute: AuthenticatedCustomersIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

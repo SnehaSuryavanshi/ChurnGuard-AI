@@ -4,7 +4,7 @@ import { AppShell } from "@/components/app-shell";
 import { Card, RiskBadge } from "@/components/cg-ui";
 import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/recommendations")({
+export const Route = createFileRoute("/_authenticated/recommendations")({
   head: () => ({
     meta: [
       { title: "Retention Recommendations — ChurnGuard AI" },

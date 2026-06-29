@@ -15,7 +15,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as ExplainRouteImport } from './routes/explain'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CustomersIdRouteImport } from './routes/customers.$id'
+import { Route as CustomersIdRouteImport } from './routes/customers_.$id'
 
 const RecommendationsRoute = RecommendationsRouteImport.update({
   id: '/recommendations',
@@ -48,14 +48,14 @@ const IndexRoute = IndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomersIdRoute = CustomersIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => CustomersRoute,
+  id: '/customers_/$id',
+  path: '/customers/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/customers': typeof CustomersRouteWithChildren
+  '/customers': typeof CustomersRoute
   '/explain': typeof ExplainRoute
   '/insights': typeof InsightsRoute
   '/predict': typeof PredictRoute
@@ -64,7 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/customers': typeof CustomersRouteWithChildren
+  '/customers': typeof CustomersRoute
   '/explain': typeof ExplainRoute
   '/insights': typeof InsightsRoute
   '/predict': typeof PredictRoute
@@ -74,12 +74,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/customers': typeof CustomersRouteWithChildren
+  '/customers': typeof CustomersRoute
   '/explain': typeof ExplainRoute
   '/insights': typeof InsightsRoute
   '/predict': typeof PredictRoute
   '/recommendations': typeof RecommendationsRoute
-  '/customers/$id': typeof CustomersIdRoute
+  '/customers_/$id': typeof CustomersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -108,16 +108,17 @@ export interface FileRouteTypes {
     | '/insights'
     | '/predict'
     | '/recommendations'
-    | '/customers/$id'
+    | '/customers_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CustomersRoute: typeof CustomersRouteWithChildren
+  CustomersRoute: typeof CustomersRoute
   ExplainRoute: typeof ExplainRoute
   InsightsRoute: typeof InsightsRoute
   PredictRoute: typeof PredictRoute
   RecommendationsRoute: typeof RecommendationsRoute
+  CustomersIdRoute: typeof CustomersIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -164,35 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/customers/$id': {
-      id: '/customers/$id'
-      path: '/$id'
+    '/customers_/$id': {
+      id: '/customers_/$id'
+      path: '/customers/$id'
       fullPath: '/customers/$id'
       preLoaderRoute: typeof CustomersIdRouteImport
-      parentRoute: typeof CustomersRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface CustomersRouteChildren {
-  CustomersIdRoute: typeof CustomersIdRoute
-}
-
-const CustomersRouteChildren: CustomersRouteChildren = {
-  CustomersIdRoute: CustomersIdRoute,
-}
-
-const CustomersRouteWithChildren = CustomersRoute._addFileChildren(
-  CustomersRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CustomersRoute: CustomersRouteWithChildren,
+  CustomersRoute: CustomersRoute,
   ExplainRoute: ExplainRoute,
   InsightsRoute: InsightsRoute,
   PredictRoute: PredictRoute,
   RecommendationsRoute: RecommendationsRoute,
+  CustomersIdRoute: CustomersIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Download, Search, ArrowUpDown } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, RiskBadge } from "@/components/cg-ui";

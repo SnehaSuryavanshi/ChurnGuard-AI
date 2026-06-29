@@ -6,7 +6,7 @@ import { Card, SectionTitle } from "@/components/cg-ui";
 import { customers, riskLevel } from "@/lib/churn-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/customers/$id")({
+export const Route = createFileRoute("/customers_/$id")({
   head: ({ params }) => ({
     meta: [
       { title: `Customer ${params.id} — ChurnGuard AI` },

@@ -29,6 +29,7 @@ export const Route = createFileRoute("/customers")({
 type SortKey = "id" | "churnProb" | "monthlyCharges" | "contract";
 
 function CustomersPage() {
+  const navigate = useNavigate();
   const [q, setQ] = useState("");
   const [risk, setRisk] = useState<"all" | "Low" | "Medium" | "High">("all");
   const [contract, setContract] = useState<"all" | Contract>("all");

@@ -86,6 +86,15 @@ export function AppShell({ children, title, subtitle, actions }: {
             </div>
             {actions && <div className="shrink-0">{actions}</div>}
             <AlertsBell />
+            <button
+              onClick={signOut}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
+              aria-label="Sign out"
+              title="Sign out"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
           </div>
         </header>
 

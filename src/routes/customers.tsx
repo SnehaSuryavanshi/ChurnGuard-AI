@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Download, Search, ArrowUpDown } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, RiskBadge } from "@/components/cg-ui";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/customers")({
 type SortKey = "id" | "churnProb" | "monthlyCharges" | "contract";
 
 function CustomersPage() {
+  const navigate = useNavigate();
   const [q, setQ] = useState("");
   const [risk, setRisk] = useState<"all" | "Low" | "Medium" | "High">("all");
   const [contract, setContract] = useState<"all" | Contract>("all");
@@ -133,7 +135,11 @@ function CustomersPage() {
               {rows.slice(0, 100).map((c) => {
                 const r = riskLevel(c.churnProb);
                 return (
-                  <tr key={c.id} className="border-b border-border/40 transition-colors hover:bg-muted/30">
+                  <tr
+                    key={c.id}
+                    onClick={() => navigate({ to: "/customers/$id", params: { id: c.id } })}
+                    className="cursor-pointer border-b border-border/40 transition-colors hover:bg-muted/30"
+                  >
                     <td className="px-4 py-3 font-mono text-xs">{c.id}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">

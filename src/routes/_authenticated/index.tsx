@@ -19,7 +19,7 @@ import { AppShell } from "@/components/app-shell";
 import { Card, SectionTitle, StatCard } from "@/components/cg-ui";
 import { customers, metrics, DATASET_NAME, DATASET_SIZE } from "@/lib/churn-data";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
       { title: "Dashboard — ChurnGuard AI" },

@@ -4,7 +4,7 @@ import { AppShell } from "@/components/app-shell";
 import { Card, RiskBadge, SectionTitle, StatCard } from "@/components/cg-ui";
 import { customers, riskLevel } from "@/lib/churn-data";
 
-export const Route = createFileRoute("/insights")({
+export const Route = createFileRoute("/_authenticated/insights")({
   head: () => ({
     meta: [
       { title: "Insights — ChurnGuard AI" },

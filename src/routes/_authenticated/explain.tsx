@@ -4,7 +4,7 @@ import { Info } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, SectionTitle } from "@/components/cg-ui";
 
-export const Route = createFileRoute("/explain")({
+export const Route = createFileRoute("/_authenticated/explain")({
   head: () => ({
     meta: [
       { title: "Explainability — ChurnGuard AI" },

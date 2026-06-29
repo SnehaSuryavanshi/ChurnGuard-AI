@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { AlertsProvider } from "@/lib/alerts-store";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (

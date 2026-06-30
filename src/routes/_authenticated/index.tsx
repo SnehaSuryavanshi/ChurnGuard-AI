@@ -95,8 +95,8 @@ function DashboardPage() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={churnDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} stroke="none">
-                  <Cell fill="var(--chart-2)" />
-                  <Cell fill="var(--chart-4)" />
+                  <Cell fill="#6366f1" />
+                  <Cell fill="#a855f7" />
                 </Pie>
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />

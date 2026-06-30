@@ -115,8 +115,8 @@ function DashboardPage() {
                 <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
-                <Bar dataKey="retained" stackId="a" fill="var(--chart-2)" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="churn" stackId="a" fill="var(--chart-4)" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="retained" stackId="a" fill="#6366f1" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="churn" stackId="a" fill="#a855f7" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -40,18 +40,18 @@ const tooltipStyle = {
 } as const;
 
 function DashboardPage() {
-  // Distributions
+  // Distributions — use actual churn labels from the dataset
   const churnDist = [
-    { name: "Retained", value: customers.filter((c) => c.churnProb <= 0.5).length },
-    { name: "Churned", value: customers.filter((c) => c.churnProb > 0.5).length },
+    { name: "Retained", value: customers.filter((c) => !c.churned).length },
+    { name: "Churned", value: customers.filter((c) => c.churned).length },
   ];
 
   const byContract = ["Month-to-month", "One year", "Two year"].map((c) => {
     const subset = customers.filter((x) => x.contract === c);
     return {
       name: c,
-      churn: subset.filter((x) => x.churnProb > 0.5).length,
-      retained: subset.filter((x) => x.churnProb <= 0.5).length,
+      churn: subset.filter((x) => x.churned).length,
+      retained: subset.filter((x) => !x.churned).length,
     };
   });
 
@@ -59,14 +59,14 @@ function DashboardPage() {
     const subset = customers.filter((x) => x.internet === i);
     return {
       name: i,
-      rate: +((subset.filter((x) => x.churnProb > 0.5).length / Math.max(subset.length, 1)) * 100).toFixed(1),
+      rate: +((subset.filter((x) => x.churned).length / Math.max(subset.length, 1)) * 100).toFixed(1),
     };
   });
 
   const scatter = customers.map((c) => ({
     x: c.monthlyCharges,
     y: +(c.churnProb * 100).toFixed(1),
-    churned: c.churnProb > 0.5,
+    churned: c.churned,
   }));
 
   return (
@@ -95,8 +95,8 @@ function DashboardPage() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={churnDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} stroke="none">
-                  <Cell fill="var(--chart-2)" />
-                  <Cell fill="var(--chart-4)" />
+                  <Cell fill="#6366f1" />
+                  <Cell fill="#a855f7" />
                 </Pie>
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
@@ -115,8 +115,8 @@ function DashboardPage() {
                 <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
-                <Bar dataKey="retained" stackId="a" fill="var(--chart-2)" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="churn" stackId="a" fill="var(--chart-4)" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="retained" stackId="a" fill="#6366f1" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="churn" stackId="a" fill="#a855f7" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -154,7 +154,7 @@ function DashboardPage() {
                 <Tooltip contentStyle={tooltipStyle} cursor={{ strokeDasharray: "3 3" }} />
                 <Scatter data={scatter}>
                   {scatter.map((p, i) => (
-                    <Cell key={i} fill={p.churned ? "var(--chart-4)" : "var(--chart-1)"} fillOpacity={0.7} />
+                    <Cell key={i} fill={p.churned ? "#a855f7" : "#6366f1"} fillOpacity={0.7} />
                   ))}
                 </Scatter>
               </ScatterChart>

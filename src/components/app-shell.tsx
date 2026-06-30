@@ -100,6 +100,18 @@ export function AppShell({ children, title, subtitle, actions }: {
               )}
             </div>
             {actions && <div className="shrink-0">{actions}</div>}
+            {user && (
+              <div className="hidden sm:flex items-center gap-2 shrink-0">
+                <div className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                  {initials}
+                </div>
+                <div className="text-left leading-tight">
+                  <div className="text-xs font-medium text-foreground truncate max-w-[120px]">
+                    {displayName}
+                  </div>
+                </div>
+              </div>
+            )}
             <AlertsBell />
             <button
               onClick={signOut}

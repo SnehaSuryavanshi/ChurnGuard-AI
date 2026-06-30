@@ -1,7 +1,7 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   LayoutDashboard,
   Users,
@@ -38,6 +38,21 @@ export function AppShell({ children, title, subtitle, actions }: {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [user, setUser] = useState<{ email?: string; user_metadata?: { full_name?: string } } | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => {
+      if (data.user) setUser(data.user);
+    });
+  }, []);
+
+  const displayName = user?.user_metadata?.full_name || user?.email || "";
+  const initials = displayName
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "U";
 
   const signOut = async () => {
     await queryClient.cancelQueries();
@@ -85,6 +100,18 @@ export function AppShell({ children, title, subtitle, actions }: {
               )}
             </div>
             {actions && <div className="shrink-0">{actions}</div>}
+            {user && (
+              <div className="hidden sm:flex items-center gap-2 shrink-0">
+                <div className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                  {initials}
+                </div>
+                <div className="text-left leading-tight">
+                  <div className="text-xs font-medium text-foreground truncate max-w-[120px]">
+                    {displayName}
+                  </div>
+                </div>
+              </div>
+            )}
             <AlertsBell />
             <button
               onClick={signOut}

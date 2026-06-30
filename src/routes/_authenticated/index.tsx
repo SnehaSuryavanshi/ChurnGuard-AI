@@ -154,7 +154,7 @@ function DashboardPage() {
                 <Tooltip contentStyle={tooltipStyle} cursor={{ strokeDasharray: "3 3" }} />
                 <Scatter data={scatter}>
                   {scatter.map((p, i) => (
-                    <Cell key={i} fill={p.churned ? "var(--chart-4)" : "var(--chart-1)"} fillOpacity={0.7} />
+                    <Cell key={i} fill={p.churned ? "#a855f7" : "#6366f1"} fillOpacity={0.7} />
                   ))}
                 </Scatter>
               </ScatterChart>

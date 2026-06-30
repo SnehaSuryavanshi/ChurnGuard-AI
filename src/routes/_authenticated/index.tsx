@@ -40,18 +40,18 @@ const tooltipStyle = {
 } as const;
 
 function DashboardPage() {
-  // Distributions
+  // Distributions — use actual churn labels from the dataset
   const churnDist = [
-    { name: "Retained", value: customers.filter((c) => c.churnProb <= 0.5).length },
-    { name: "Churned", value: customers.filter((c) => c.churnProb > 0.5).length },
+    { name: "Retained", value: customers.filter((c) => !c.churned).length },
+    { name: "Churned", value: customers.filter((c) => c.churned).length },
   ];
 
   const byContract = ["Month-to-month", "One year", "Two year"].map((c) => {
     const subset = customers.filter((x) => x.contract === c);
     return {
       name: c,
-      churn: subset.filter((x) => x.churnProb > 0.5).length,
-      retained: subset.filter((x) => x.churnProb <= 0.5).length,
+      churn: subset.filter((x) => x.churned).length,
+      retained: subset.filter((x) => !x.churned).length,
     };
   });
 
@@ -59,14 +59,14 @@ function DashboardPage() {
     const subset = customers.filter((x) => x.internet === i);
     return {
       name: i,
-      rate: +((subset.filter((x) => x.churnProb > 0.5).length / Math.max(subset.length, 1)) * 100).toFixed(1),
+      rate: +((subset.filter((x) => x.churned).length / Math.max(subset.length, 1)) * 100).toFixed(1),
     };
   });
 
   const scatter = customers.map((c) => ({
     x: c.monthlyCharges,
     y: +(c.churnProb * 100).toFixed(1),
-    churned: c.churnProb > 0.5,
+    churned: c.churned,
   }));
 
   return (

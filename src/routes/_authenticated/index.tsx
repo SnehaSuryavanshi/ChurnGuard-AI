@@ -96,7 +96,7 @@ function DashboardPage() {
               <PieChart>
                 <Pie data={churnDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} stroke="none">
                   <Cell fill="#6366f1" />
-                  <Cell fill="#a855f7" />
+                  <Cell fill="#94a3b8" />
                 </Pie>
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />

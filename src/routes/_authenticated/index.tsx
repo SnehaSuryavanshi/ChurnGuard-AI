@@ -96,7 +96,7 @@ function DashboardPage() {
               <PieChart>
                 <Pie data={churnDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} stroke="none">
                   <Cell fill="#6366f1" />
-                  <Cell fill="#a855f7" />
+                  <Cell fill="#94a3b8" />
                 </Pie>
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
@@ -116,7 +116,7 @@ function DashboardPage() {
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
                 <Bar dataKey="retained" stackId="a" fill="#6366f1" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="churn" stackId="a" fill="#a855f7" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="churn" stackId="a" fill="#94a3b8" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -154,7 +154,7 @@ function DashboardPage() {
                 <Tooltip contentStyle={tooltipStyle} cursor={{ strokeDasharray: "3 3" }} />
                 <Scatter data={scatter}>
                   {scatter.map((p, i) => (
-                    <Cell key={i} fill={p.churned ? "#a855f7" : "#6366f1"} fillOpacity={0.7} />
+                    <Cell key={i} fill={p.churned ? "#94a3b8" : "#6366f1"} fillOpacity={0.7} />
                   ))}
                 </Scatter>
               </ScatterChart>

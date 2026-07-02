@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, User, AlertTriangle, Target } from "lucide-react";
+import { ArrowLeft, User, AlertTriangle, Target, ChevronRight } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { Card, SectionTitle } from "@/components/cg-ui";
@@ -129,7 +129,7 @@ function CustomerDetailPage() {
         </Card>
 
         {/* Why this matters */}
-        <Card>
+        <Card className="flex flex-col">
           <div className="mb-3 flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-warning" />
             <h2 className="text-base font-semibold tracking-tight">Why this matters</h2>
@@ -138,12 +138,32 @@ function CustomerDetailPage() {
             "This customer has a <span className="font-semibold text-foreground">{pct}%</span> churn probability. {reason}{chargesNote}"
           </p>
 
-          <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Suggested Actions</p>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <ActionPill label="Loyalty Discount Offer" delta="-0.28%" />
-            <ActionPill label="Annual Contract Migration" delta="-0.42%" />
-            <ActionPill label="Customer Success Call" delta="-0.15%" />
-            {c.internet === "Fiber optic" && <ActionPill label="Service Quality Audit" delta="-0.18%" />}
+          <div className="mt-4 flex-1">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Suggested Actions</p>
+            <ActionList
+              actions={[
+                {
+                  label: "Annual Contract Migration",
+                  description: "Convert to a 12-month agreement with a small loyalty credit. Strongest retention lever available.",
+                  delta: "-0.42%",
+                },
+                {
+                  label: "Loyalty Discount Offer",
+                  description: "Apply a 20% discount for the next 6 billing cycles. Best for price-sensitive accounts.",
+                  delta: "-0.28%",
+                },
+                {
+                  label: "Service Quality Audit",
+                  description: "Run a proactive network health review and share a personalized report with the customer.",
+                  delta: "-0.18%",
+                },
+                {
+                  label: "Customer Success Call",
+                  description: "Book a 15-minute check-in from a CSM within 48 hours to surface concerns early.",
+                  delta: "-0.15%",
+                },
+              ]}
+            />
           </div>
         </Card>
       </div>
@@ -193,14 +213,36 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-function ActionPill({ label, delta }: { label: string; delta: string }) {
+interface ActionItem {
+  label: string;
+  description: string;
+  delta: string;
+  icon?: React.ElementType;
+}
+
+function ActionList({ actions }: { actions: ActionItem[] }) {
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background/40 px-3 py-2">
-      <span className="inline-flex items-center gap-2 text-sm">
-        <Target className="h-4 w-4 text-primary" />
-        {label}
-      </span>
-      <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary tabular-nums">{delta}</span>
+    <div className="flex flex-col gap-3">
+      {actions.map((a, i) => (
+        <div
+          key={i}
+          className="group flex items-start gap-3 rounded-xl border border-border/60 bg-background/40 p-4 transition-colors hover:border-primary/40 hover:bg-background/60"
+        >
+          <div className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20">
+            <Target className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-semibold text-foreground">{a.label}</p>
+              <span className="shrink-0 rounded-md bg-primary/10 px-2 py-1 text-xs font-bold text-primary tabular-nums">
+                {a.delta}
+              </span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{a.description}</p>
+          </div>
+          <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+        </div>
+      ))}
     </div>
   );
 }

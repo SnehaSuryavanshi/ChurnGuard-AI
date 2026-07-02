@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, User, AlertTriangle, Target } from "lucide-react";
+import { ArrowLeft, User, AlertTriangle, Target, ChevronRight } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { Card, SectionTitle } from "@/components/cg-ui";

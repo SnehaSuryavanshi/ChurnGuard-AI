@@ -138,12 +138,32 @@ function CustomerDetailPage() {
             "This customer has a <span className="font-semibold text-foreground">{pct}%</span> churn probability. {reason}{chargesNote}"
           </p>
 
-          <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Suggested Actions</p>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <ActionPill label="Loyalty Discount Offer" delta="-0.28%" />
-            <ActionPill label="Annual Contract Migration" delta="-0.42%" />
-            <ActionPill label="Customer Success Call" delta="-0.15%" />
-            {c.internet === "Fiber optic" && <ActionPill label="Service Quality Audit" delta="-0.18%" />}
+          <div className="mt-4 flex-1">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Suggested Actions</p>
+            <ActionList
+              actions={[
+                {
+                  label: "Annual Contract Migration",
+                  description: "Convert to a 12-month agreement with a small loyalty credit. Strongest retention lever available.",
+                  delta: "-0.42%",
+                },
+                {
+                  label: "Loyalty Discount Offer",
+                  description: "Apply a 20% discount for the next 6 billing cycles. Best for price-sensitive accounts.",
+                  delta: "-0.28%",
+                },
+                {
+                  label: "Service Quality Audit",
+                  description: "Run a proactive network health review and share a personalized report with the customer.",
+                  delta: "-0.18%",
+                },
+                {
+                  label: "Customer Success Call",
+                  description: "Book a 15-minute check-in from a CSM within 48 hours to surface concerns early.",
+                  delta: "-0.15%",
+                },
+              ]}
+            />
           </div>
         </Card>
       </div>

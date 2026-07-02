@@ -140,7 +140,7 @@ function SidebarInner({ pathname, onNavigate }: { pathname: string; onNavigate?:
             <ShieldCheck className="h-4 w-4 text-primary-foreground" />
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-semibold">ChurnGuard</div>
+            <div className="text-base font-semibold">ChurnGuard</div>
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
           </div>
         </Link>

@@ -15,13 +15,21 @@ export const Route = createFileRoute("/_authenticated/insights")({
 });
 
 function InsightsPage() {
+  const churners = customers.filter((c) => c.churned);
+  const churnerCount = churners.length || 1;
+  const share = (pred: (c: typeof customers[number]) => boolean) =>
+    +((churners.filter(pred).length / churnerCount) * 100).toFixed(1);
+
   const drivers = [
-    { name: "Month-to-month contracts", share: 62 },
-    { name: "Fiber optic with no tech support", share: 47 },
-    { name: "Tenure < 12 months", share: 41 },
-    { name: "Monthly charges > $80", share: 34 },
-    { name: "Electronic check payment", share: 28 },
-  ];
+    { name: "Month-to-month contract", share: share((c) => c.contract === "Month-to-month") },
+    { name: "No partner", share: share((c) => !c.partner) },
+    { name: "Electronic check payment", share: share((c) => c.payment === "Electronic check") },
+    { name: "Tenure < 12 months", share: share((c) => c.tenure < 12) },
+    { name: "Fiber optic internet", share: share((c) => c.internet === "Fiber optic") },
+    { name: "Monthly charges > $80", share: share((c) => c.monthlyCharges > 80) },
+  ].sort((a, b) => b.share - a.share);
+
+  const topDriverShare = drivers[0]?.share ?? 0;
 
   const loyal = [...customers].sort((a, b) => a.churnProb - b.churnProb || b.tenure - a.tenure).slice(0, 5);
   const highValueRisk = [...customers]

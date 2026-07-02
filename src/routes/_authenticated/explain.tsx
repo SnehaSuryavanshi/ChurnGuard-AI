@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis
 import { Info } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, SectionTitle } from "@/components/cg-ui";
+import { customers } from "@/lib/churn-data";
 
 export const Route = createFileRoute("/_authenticated/explain")({
   head: () => ({
@@ -14,16 +15,35 @@ export const Route = createFileRoute("/_authenticated/explain")({
   component: ExplainPage,
 });
 
-const features = [
-  { name: "High Monthly Charges", impact: 0.32, direction: "up", note: "Customer pays $89/mo, 28% above cohort median" },
-  { name: "Month-to-Month Contract", impact: 0.28, direction: "up", note: "No long-term commitment increases attrition risk 2.4×" },
-  { name: "Low Tenure (8 mo)", impact: 0.22, direction: "up", note: "First 12 months represent 64% of all churn events" },
-  { name: "Fiber Optic Internet", impact: 0.14, direction: "up", note: "Premium service tier with elevated price sensitivity" },
-  { name: "Electronic Check Payment", impact: 0.09, direction: "up", note: "Correlates with shorter customer lifecycles" },
-  { name: "No Tech Support Add-on", impact: 0.07, direction: "up", note: "Unresolved issues predict downgrade & exit" },
-  { name: "Has Partner", impact: -0.11, direction: "down", note: "Household accounts churn 18% less often" },
-  { name: "2+ Year Customer", impact: -0.08, direction: "down", note: "Loyalty inertia reduces near-term churn" },
+type Cust = typeof customers[number];
+const baseline = customers.filter((c) => c.churned).length / customers.length;
+
+function lift(pred: (c: Cust) => boolean): number {
+  const sub = customers.filter(pred);
+  if (!sub.length) return 0;
+  return sub.filter((c) => c.churned).length / sub.length - baseline;
+}
+
+const rawFeatures = [
+  { name: "Tenure < 12 months", note: "First-year customers churn far above baseline", pred: (c: Cust) => c.tenure < 12 },
+  { name: "Electronic Check Payment", note: "Correlates with shorter customer lifecycles", pred: (c: Cust) => c.payment === "Electronic check" },
+  { name: "Month-to-Month Contract", note: "No long-term commitment", pred: (c: Cust) => c.contract === "Month-to-month" },
+  { name: "Fiber Optic Internet", note: "Premium tier with elevated price sensitivity", pred: (c: Cust) => c.internet === "Fiber optic" },
+  { name: "Senior Citizen", note: "Older subscribers churn at a higher rate", pred: (c: Cust) => c.senior },
+  { name: "Monthly Charges > $80", note: "High ARPU tier is more churn-prone", pred: (c: Cust) => c.monthlyCharges > 80 },
+  { name: "No Partner", note: "Single-account households leave more often", pred: (c: Cust) => !c.partner },
+  { name: "Has Dependents", note: "Household accounts churn less", pred: (c: Cust) => c.dependents },
+  { name: "Tenure > 48 months", note: "Loyalty inertia reduces near-term churn", pred: (c: Cust) => c.tenure > 48 },
+  { name: "One Year Contract", note: "Locked-in customers churn less", pred: (c: Cust) => c.contract === "One year" },
+  { name: "Two Year Contract", note: "Strongest retention signal in the dataset", pred: (c: Cust) => c.contract === "Two year" },
 ];
+
+const features = rawFeatures
+  .map((f) => {
+    const impact = +lift(f.pred).toFixed(3);
+    return { name: f.name, note: f.note, impact, direction: impact >= 0 ? "up" : "down" as "up" | "down" };
+  })
+  .sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact));
 
 const chartData = features.map((f) => ({ name: f.name, value: +(f.impact * 100).toFixed(1), positive: f.direction === "up" }));
 

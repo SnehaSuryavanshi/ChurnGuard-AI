@@ -42,7 +42,7 @@ function InsightsPage() {
   return (
     <AppShell title="Business Insights" subtitle="What the data is telling your retention team this week">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Top driver share" value="62%" hint="Of all churn explained" tone="danger" icon={<AlertTriangle className="h-5 w-5" />} />
+        <StatCard label="Top driver share" value={`${topDriverShare}%`} hint="Of all churners" tone="danger" icon={<AlertTriangle className="h-5 w-5" />} />
         <StatCard label="Loyal cohort" value={`${customers.filter((c) => c.churnProb < 0.15).length}`} hint="Risk < 15%" tone="success" icon={<Crown className="h-5 w-5" />} />
         <StatCard label="High-value at risk" value={`${highValueRisk.length}`} hint="ARPU > $75 · risk > 60%" tone="warning" icon={<Gem className="h-5 w-5" />} />
         <StatCard label="ARR at risk" value={`$${Math.round(revenueAtRisk / 1000)}k`} hint="From top 5 alone" tone="danger" icon={<TrendingDown className="h-5 w-5" />} />

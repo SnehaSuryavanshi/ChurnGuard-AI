@@ -15,13 +15,21 @@ export const Route = createFileRoute("/_authenticated/insights")({
 });
 
 function InsightsPage() {
+  const churners = customers.filter((c) => c.churned);
+  const churnerCount = churners.length || 1;
+  const share = (pred: (c: typeof customers[number]) => boolean) =>
+    +((churners.filter(pred).length / churnerCount) * 100).toFixed(1);
+
   const drivers = [
-    { name: "Month-to-month contracts", share: 62 },
-    { name: "Fiber optic with no tech support", share: 47 },
-    { name: "Tenure < 12 months", share: 41 },
-    { name: "Monthly charges > $80", share: 34 },
-    { name: "Electronic check payment", share: 28 },
-  ];
+    { name: "Month-to-month contract", share: share((c) => c.contract === "Month-to-month") },
+    { name: "No partner", share: share((c) => !c.partner) },
+    { name: "Electronic check payment", share: share((c) => c.payment === "Electronic check") },
+    { name: "Tenure < 12 months", share: share((c) => c.tenure < 12) },
+    { name: "Fiber optic internet", share: share((c) => c.internet === "Fiber optic") },
+    { name: "Monthly charges > $80", share: share((c) => c.monthlyCharges > 80) },
+  ].sort((a, b) => b.share - a.share);
+
+  const topDriverShare = drivers[0]?.share ?? 0;
 
   const loyal = [...customers].sort((a, b) => a.churnProb - b.churnProb || b.tenure - a.tenure).slice(0, 5);
   const highValueRisk = [...customers]
@@ -34,7 +42,7 @@ function InsightsPage() {
   return (
     <AppShell title="Business Insights" subtitle="What the data is telling your retention team this week">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Top driver share" value="62%" hint="Of all churn explained" tone="danger" icon={<AlertTriangle className="h-5 w-5" />} />
+        <StatCard label="Top driver share" value={`${topDriverShare}%`} hint="Of all churners" tone="danger" icon={<AlertTriangle className="h-5 w-5" />} />
         <StatCard label="Loyal cohort" value={`${customers.filter((c) => c.churnProb < 0.15).length}`} hint="Risk < 15%" tone="success" icon={<Crown className="h-5 w-5" />} />
         <StatCard label="High-value at risk" value={`${highValueRisk.length}`} hint="ARPU > $75 · risk > 60%" tone="warning" icon={<Gem className="h-5 w-5" />} />
         <StatCard label="ARR at risk" value={`$${Math.round(revenueAtRisk / 1000)}k`} hint="From top 5 alone" tone="danger" icon={<TrendingDown className="h-5 w-5" />} />

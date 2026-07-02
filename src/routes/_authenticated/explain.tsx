@@ -73,7 +73,7 @@ function ExplainPage() {
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
                 <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                   {chartData.map((d, i) => (
-                    <Cell key={i} fill={d.positive ? "var(--danger)" : "var(--success)"} fillOpacity={0.85} />
+                    <Cell key={i} fill={d.positive ? "#6366f1" : "#e2e8f0"} fillOpacity={0.85} />
                   ))}
                 </Bar>
               </BarChart>
@@ -94,8 +94,8 @@ function ExplainPage() {
                   <span
                     className="shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums"
                     style={{
-                      color: f.direction === "up" ? "var(--danger)" : "var(--success)",
-                      background: f.direction === "up" ? "color-mix(in oklab, var(--danger) 12%, transparent)" : "color-mix(in oklab, var(--success) 12%, transparent)",
+                      color: f.direction === "up" ? "#6366f1" : "#e2e8f0",
+                      background: f.direction === "up" ? "color-mix(in oklab, #6366f1 12%, transparent)" : "color-mix(in oklab, #e2e8f0 12%, transparent)",
                     }}
                   >
                     {f.direction === "up" ? "+" : ""}{(f.impact * 100).toFixed(0)}%

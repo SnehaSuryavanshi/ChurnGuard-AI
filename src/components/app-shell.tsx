@@ -134,14 +134,14 @@ export function AppShell({ children, title, subtitle, actions }: {
 function SidebarInner({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
     <>
-      <div className="flex items-center justify-between gap-2 px-5 py-5">
-        <Link to="/" onClick={onNavigate} className="flex items-center gap-2.5">
-          <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-primary to-chart-5 glow-primary">
-            <ShieldCheck className="h-4 w-4 text-primary-foreground" />
+      <div className="flex items-center justify-between gap-2 px-5 py-6">
+        <Link to="/" onClick={onNavigate} className="flex items-center gap-3">
+          <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-primary to-chart-5 glow-primary">
+            <ShieldCheck className="h-6 w-6 text-primary-foreground" />
           </div>
           <div className="leading-tight">
-            <div className="text-base font-semibold">ChurnGuard</div>
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
+            <div className="text-xl font-semibold tracking-tight">ChurnGuard</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
           </div>
         </Link>
         {onNavigate && (

@@ -83,16 +83,16 @@ function ExplainPage() {
 
         <Card className="lg:col-span-2">
           <SectionTitle title="Top drivers" description="Ranked contributions" />
-          <ul className="space-y-2.5">
+          <ul className="space-y-3">
             {features.map((f) => (
-              <li key={f.name} className="rounded-lg border border-border/60 bg-background/40 p-3">
+              <li key={f.name} className="rounded-xl border border-border/60 bg-background/40 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{f.name}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{f.note}</p>
+                    <p className="truncate text-base font-semibold">{f.name}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{f.note}</p>
                   </div>
                   <span
-                    className="shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums"
+                    className="shrink-0 rounded-md px-2.5 py-1 text-sm font-semibold tabular-nums"
                     style={{
                       color: f.direction === "up" ? "#6366f1" : "#e2e8f0",
                       background: f.direction === "up" ? "color-mix(in oklab, #6366f1 12%, transparent)" : "color-mix(in oklab, #e2e8f0 12%, transparent)",

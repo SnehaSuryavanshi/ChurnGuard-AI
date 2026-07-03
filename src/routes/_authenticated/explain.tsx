@@ -64,7 +64,7 @@ function ExplainPage() {
             title="SHAP-style feature impact"
             description="Positive values push churn probability up; negative values pull it down."
           />
-          <div className="h-[640px]">
+          <div className="h-[900px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} layout="vertical" margin={{ left: 30, right: 30, top: 10, bottom: 10 }} barCategoryGap="18%">
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />

@@ -66,10 +66,10 @@ function ExplainPage() {
           />
           <div className="h-[640px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
+              <BarChart data={chartData} layout="vertical" margin={{ left: 30, right: 30, top: 10, bottom: 10 }} barCategoryGap="18%">
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} unit="%" />
-                <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={170} />
+                <XAxis type="number" stroke="var(--muted-foreground)" fontSize={13} tickLine={false} axisLine={false} unit="%" />
+                <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={13} tickLine={false} axisLine={false} width={220} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
                 <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                   {chartData.map((d, i) => (

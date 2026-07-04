@@ -65,7 +65,7 @@ export function AppShell({ children, title, subtitle, actions }: {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Sidebar — desktop */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
         <SidebarInner pathname={pathname} />
       </aside>
 
@@ -74,7 +74,7 @@ export function AppShell({ children, title, subtitle, actions }: {
         <div className="fixed inset-0 z-50 lg:hidden" onClick={() => setOpen(false)}>
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <aside
-            className="absolute inset-y-0 left-0 flex w-64 flex-col border-r border-sidebar-border bg-sidebar animate-slide-in-right"
+            className="absolute inset-y-0 left-0 flex w-72 max-w-[86vw] flex-col border-r border-sidebar-border bg-sidebar animate-slide-in-right"
             onClick={(e) => e.stopPropagation()}
           >
             <SidebarInner pathname={pathname} onNavigate={() => setOpen(false)} />
@@ -83,7 +83,7 @@ export function AppShell({ children, title, subtitle, actions }: {
       )}
 
       {/* Main */}
-      <div className="lg:pl-64">
+      <div className="lg:pl-72">
         <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-xl">
           <div className="flex items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
             <button
@@ -94,9 +94,9 @@ export function AppShell({ children, title, subtitle, actions }: {
               <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">{title}</h1>
+              <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
               {subtitle && (
-                <p className="mt-0.5 truncate text-sm text-muted-foreground">{subtitle}</p>
+                <p className="mt-1 truncate text-base text-muted-foreground">{subtitle}</p>
               )}
             </div>
             {actions && <div className="shrink-0">{actions}</div>}
@@ -125,7 +125,7 @@ export function AppShell({ children, title, subtitle, actions }: {
           </div>
         </header>
 
-        <main className="px-4 py-6 sm:px-6 lg:px-8 animate-fade-in">{children}</main>
+        <main className="px-4 py-7 sm:px-6 lg:px-8 animate-fade-in">{children}</main>
       </div>
     </div>
   );
@@ -134,14 +134,14 @@ export function AppShell({ children, title, subtitle, actions }: {
 function SidebarInner({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
     <>
-      <div className="flex items-center justify-between gap-2 px-5 py-6">
+      <div className="flex items-center justify-between gap-3 px-5 py-7">
         <Link to="/" onClick={onNavigate} className="flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-primary to-chart-5 glow-primary">
-            <ShieldCheck className="h-6 w-6 text-primary-foreground" />
+          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-primary to-chart-5 glow-primary">
+            <ShieldCheck className="h-8 w-8 text-primary-foreground" />
           </div>
           <div className="leading-tight">
-            <div className="text-xl font-semibold tracking-tight">ChurnGuard</div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
+            <div className="text-3xl font-bold tracking-tight">ChurnGuard</div>
+            <div className="mt-1 text-sm font-semibold uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
           </div>
         </Link>
         {onNavigate && (
@@ -151,7 +151,7 @@ function SidebarInner({ pathname, onNavigate }: { pathname: string; onNavigate?:
         )}
       </div>
 
-      <nav className="flex-1 space-y-1 px-3">
+      <nav className="flex-1 space-y-2 px-3">
         {nav.map((item) => {
           const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
           const Icon = item.icon;
@@ -161,25 +161,25 @@ function SidebarInner({ pathname, onNavigate }: { pathname: string; onNavigate?:
               to={item.to}
               onClick={onNavigate}
               className={cn(
-                "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all",
+                "group flex items-center gap-3 rounded-lg px-3.5 py-3 text-base font-medium transition-all",
                 active
                   ? "bg-primary/10 text-foreground shadow-[inset_0_0_0_1px] shadow-primary/20"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
-              <Icon className={cn("h-4 w-4 shrink-0", active && "text-primary")} />
+              <Icon className={cn("h-5 w-5 shrink-0", active && "text-primary")} />
               <span className="truncate">{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="m-3 rounded-lg border border-border/60 bg-card p-4">
-        <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+      <div className="m-3 rounded-lg border border-border/60 bg-card p-5">
+        <div className="flex items-center gap-2 text-sm font-medium text-foreground">
           <span className="inline-block h-2 w-2 rounded-full bg-success" />
           Model v2.4 · Live
         </div>
-        <p className="mt-1.5 text-xs text-muted-foreground">
+        <p className="mt-2 text-sm text-muted-foreground">
           Trained on 47k telecom accounts. AUC 0.87.
         </p>
       </div>

@@ -122,9 +122,9 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { font-size: 17px; }
+  html { font-size: 18px; }
   html, body { background-color: var(--color-background); color: var(--color-foreground); }
-  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.55; }
 }
 
 @utility card-surface {

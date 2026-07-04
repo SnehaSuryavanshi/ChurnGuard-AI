@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("card-surface p-5", className)}>{children}</div>;
+  return <div className={cn("card-surface p-6", className)}>{children}</div>;
 }
 
 export function StatCard({
@@ -58,10 +58,10 @@ export function RiskBadge({ level }: { level: "Low" | "Medium" | "High" }) {
 
 export function SectionTitle({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="mb-4 flex items-end justify-between gap-3">
+    <div className="mb-5 flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <h2 className="text-base font-semibold tracking-tight">{title}</h2>
-        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+        <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+        {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}
     </div>

@@ -58,20 +58,20 @@ const tooltipStyle = {
 function ExplainPage() {
   return (
     <AppShell title="Explainability" subtitle="Why this customer may churn — feature attribution">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
+      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-5">
+        <Card className="flex flex-col lg:col-span-3">
           <SectionTitle
             title="SHAP-style feature impact"
             description="Positive values push churn probability up; negative values pull it down."
           />
-          <div className="h-[900px]">
+          <div className="min-h-[760px] flex-1 lg:min-h-[1120px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} layout="vertical" margin={{ left: 30, right: 30, top: 10, bottom: 10 }} barCategoryGap="18%">
+              <BarChart data={chartData} layout="vertical" margin={{ left: 40, right: 36, top: 18, bottom: 18 }} barCategoryGap="12%">
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" stroke="var(--muted-foreground)" fontSize={13} tickLine={false} axisLine={false} unit="%" />
-                <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={13} tickLine={false} axisLine={false} width={220} />
+                <XAxis type="number" stroke="var(--muted-foreground)" fontSize={15} tickLine={false} axisLine={false} unit="%" />
+                <YAxis type="category" dataKey="name" stroke="var(--muted-foreground)" fontSize={15} tickLine={false} axisLine={false} width={260} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
-                <Bar dataKey="value" radius={[0, 6, 6, 0]}>
+                <Bar dataKey="value" radius={[0, 8, 8, 0]} barSize={34}>
                   {chartData.map((d, i) => (
                     <Cell key={i} fill={d.positive ? "#6366f1" : "#e2e8f0"} fillOpacity={0.85} />
                   ))}
@@ -81,18 +81,18 @@ function ExplainPage() {
           </div>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card className="flex flex-col lg:col-span-2">
           <SectionTitle title="Top drivers" description="Ranked contributions" />
-          <ul className="space-y-3">
+          <ul className="grid flex-1 content-between gap-4">
             {features.map((f) => (
-              <li key={f.name} className="rounded-xl border border-border/60 bg-background/40 p-4">
-                <div className="flex items-start justify-between gap-3">
+              <li key={f.name} className="rounded-xl border border-border/60 bg-background/40 p-5">
+                <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="truncate text-base font-semibold">{f.name}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{f.note}</p>
+                    <p className="truncate text-lg font-semibold">{f.name}</p>
+                    <p className="mt-1.5 text-base text-muted-foreground">{f.note}</p>
                   </div>
                   <span
-                    className="shrink-0 rounded-md px-2.5 py-1 text-sm font-semibold tabular-nums"
+                    className="shrink-0 rounded-md px-3 py-1.5 text-base font-semibold tabular-nums"
                     style={{
                       color: f.direction === "up" ? "#6366f1" : "#e2e8f0",
                       background: f.direction === "up" ? "color-mix(in oklab, #6366f1 12%, transparent)" : "color-mix(in oklab, #e2e8f0 12%, transparent)",

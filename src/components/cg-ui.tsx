@@ -25,15 +25,15 @@ export function StatCard({
     danger: "text-danger bg-danger/10",
   }[tone];
   return (
-    <Card className="relative overflow-hidden">
+    <Card className="relative overflow-hidden !p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{value}</p>
-          {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+          <p className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">{value}</p>
+          {hint && <p className="mt-0.5 text-[11px] text-muted-foreground">{hint}</p>}
         </div>
         {icon && (
-          <div className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-lg", toneClasses)}>
+          <div className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg", toneClasses)}>
             {icon}
           </div>
         )}

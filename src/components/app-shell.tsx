@@ -135,13 +135,13 @@ function SidebarInner({ pathname, onNavigate }: { pathname: string; onNavigate?:
   return (
     <>
       <div className="flex items-center justify-between gap-3 px-5 py-7">
-        <Link to="/" onClick={onNavigate} className="flex items-center gap-3">
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-primary to-chart-5 glow-primary">
-            <ShieldCheck className="h-8 w-8 text-primary-foreground" />
+        <Link to="/" onClick={onNavigate} className="flex items-center gap-2.5">
+          <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-primary to-chart-5 glow-primary">
+            <ShieldCheck className="h-6 w-6 text-primary-foreground" />
           </div>
           <div className="leading-tight">
-            <div className="text-3xl font-bold tracking-tight">ChurnGuard</div>
-            <div className="mt-1 text-sm font-semibold uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
+            <div className="text-xl font-bold tracking-tight">ChurnGuard</div>
+            <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">AI · Telecom</div>
           </div>
         </Link>
         {onNavigate && (

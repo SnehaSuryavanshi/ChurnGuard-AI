@@ -88,13 +88,13 @@ function DashboardPage() {
         <StatCard label="Revenue at Risk" value={`$${Math.round(metrics.revenueAtRisk / 1000)}k`} hint="Annualized" tone="danger" icon={<DollarSign className="h-5 w-5" />} />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-1">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-5">
+        <Card className="lg:col-span-2">
           <SectionTitle title="Churn Distribution" description="Retained vs. churned" />
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={churnDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} stroke="none">
+                <Pie data={churnDist} dataKey="value" nameKey="name" innerRadius={65} outerRadius={100} paddingAngle={3} stroke="none">
                   <Cell fill="#6366f1" />
                   <Cell fill="#e2e8f0" />
                 </Pie>
@@ -105,23 +105,24 @@ function DashboardPage() {
           </div>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-3">
           <SectionTitle title="Churn by Contract Type" description="Stacked counts per contract" />
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={byContract}>
+              <BarChart data={byContract} barCategoryGap="35%">
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                 <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
                 <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted-foreground)" }} />
-                <Bar dataKey="retained" stackId="a" fill="#6366f1" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="churn" stackId="a" fill="#e2e8f0" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="retained" stackId="a" fill="#6366f1" maxBarSize={70} radius={[0, 0, 0, 0]} />
+                <Bar dataKey="churn" stackId="a" fill="#e2e8f0" maxBarSize={70} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
       </div>
+
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
